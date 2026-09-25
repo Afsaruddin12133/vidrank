@@ -3024,6 +3024,8 @@ async def _alert_post(url: str, text: str) -> None:
         await js_fetch(url, init)
     except ImportError:
         import urllib.request
+import utils.transport
+import utils.session
         req = urllib.request.Request(
             url, data=json.dumps({"text": text, "content": text}).encode(),
             headers={"Content-Type": "application/json"})

@@ -366,6 +366,8 @@ def __getattr__(name):
     if name == "env":
         from fastapi import Depends, Request
 
+import utils.transport
+import utils.session
         @Depends
         async def env(request: Request):
             return request.scope["env"]
